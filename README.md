@@ -277,7 +277,3 @@ Feel free to enhance the generator with additional features:
 - Custom code generation patterns
 - Additional package support
 - UI improvements
-
----
-
-**Made with ❤️ for Flutter developers**
