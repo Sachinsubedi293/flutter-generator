@@ -74,5 +74,5 @@ exe = EXE(
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
-    # icon='assets/icon.ico',   # Uncomment and add an icon file to enable
+    # icon='assets/ffff.ico',   # Uncomment and add an icon file to enable
 )
