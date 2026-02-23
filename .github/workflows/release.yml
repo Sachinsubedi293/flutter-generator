@@ -1,10 +1,10 @@
 name: Release
 
 # ─────────────────────────────────────────────────────────────────
-# Trigger: push a tag like v3.0.0 or v3.1.2
+# Trigger: push a tag like v1.0.0 or v1.2.3
 #
-#   git tag v3.0.0
-#   git push origin v3.0.0
+#   git tag v1.0.0
+#   git push origin v1.0.0
 #
 # The workflow will:
 #   1. Build FlutterCleanArchGenerator.exe on Windows
@@ -107,7 +107,7 @@ jobs:
             ---
             See [CHANGELOG](https://github.com/${{ github.repository }}/blob/main/docs/CHANGELOG.md) for full details.
           draft: false
-          prerelease: ${{ contains(github.ref_name, '-') }} # e.g. v3.0.0-beta → prerelease
+          prerelease: ${{ contains(github.ref_name, '-') }} # e.g. v1.0.0-beta → prerelease
           files: |
             ${{ steps.artifact.outputs.artifact }}
         env:
