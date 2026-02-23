@@ -1,17 +1,47 @@
 # Flutter Clean Architecture Generator
 
-A modern Python GUI tool for generating clean architecture structure for Flutter projects.
+> Full documentation is in [docs/](docs/INDEX.md).
+
+A modern Python GUI tool for generating **complete Clean Architecture Flutter modules** from a feature name and field definitions — including entities, models, repositories, use-cases, providers, and unit tests.
+
+## Quick Start
+
+```bash
+pip install -r requirements.txt
+python flutter_clean_arch_generator.py
+```
+
+Windows one-click: double-click `run_generator.bat`
+
+---
+
+## Documentation
+
+| Doc                                                  | Description           |
+| ---------------------------------------------------- | --------------------- |
+| [docs/README.md](docs/README.md)                     | Feature overview      |
+| [docs/QUICK_START_CARD.md](docs/QUICK_START_CARD.md) | 5-step visual guide   |
+| [docs/SETUP_GUIDE.md](docs/SETUP_GUIDE.md)           | Detailed walkthrough  |
+| [docs/COMPLETE_GUIDE.md](docs/COMPLETE_GUIDE.md)     | Full reference        |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)         | Internal architecture |
+| [docs/QUICK_REFERENCE.md](docs/QUICK_REFERENCE.md)   | Cheatsheet            |
+| [docs/CHANGELOG.md](docs/CHANGELOG.md)               | Version history       |
+| [docs/examples/](docs/examples/)                     | Example config files  |
+
+---
+
+## v3.0 Highlights
+
+- **Fields Treeview** — tabular view with Type / Name / Nullable columns
+- **JSON parsing** — paste a raw JSON object to extract fields + nested sub-classes automatically
+- **Sub-class management** — add, edit, remove dependent data classes manually
+- **Unit test generation** — 5 Mocktail-based test files per feature
+- **Preview tree** — click any file in the tree to preview its generated content
+- **Core file generation** — Dio interceptors, Pagination, Common models/widgets
+
+---
 
 ## Features
-
-✨ **Modern UI** - Beautiful, user-friendly interface with tabs and live preview
-🏗️ **Complete Structure** - Generates entity, model, repository, usecase, and providers
-📝 **Smart Code Parsing** - Extract fields from existing entity/model code
-🎨 **Multiple Templates** - Quick start with predefined templates (Auth, Product, Blog, etc.)
-⚙️ **Configurable** - Support for Freezed, Dartz, Riverpod, Retrofit, and Hive
-💾 **Save/Load Config** - Save your configuration for reuse
-👁️ **Live Preview** - See generated code before creating files
-📂 **YAML Integration** - Reads from pubspec.yaml for project configuration
 
 ## Installation
 
@@ -45,27 +75,22 @@ python flutter_clean_arch_generator.py
 ### Basic Workflow
 
 1. **Select Project Location**
-
    - Click "Browse" to select your Flutter project root
    - Or use "Detect" to auto-find the project
 
 2. **Enter Feature Name**
-
    - Use snake_case (e.g., `user_profile`, `product_catalog`)
 
 3. **Define Entity Fields**
-
    - **Option A**: Add fields manually using the form
    - **Option B**: Paste existing entity/model code and click "Parse Fields"
    - **Option C**: Load a quick template
 
 4. **Configure Options**
-
    - Choose which packages to use (Freezed, Dartz, Riverpod, etc.)
    - Enable/disable test generation
 
 5. **Preview**
-
    - Switch to the "Preview" tab to see generated code
    - Select different file types to preview
 

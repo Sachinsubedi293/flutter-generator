@@ -5,6 +5,8 @@ Author: Generated Tool
 Date: November 30, 2025
 """
 
+__version__ = "3.0.0"
+
 import tkinter as tk
 from tkinter import ttk, scrolledtext, messagebox, filedialog
 import json
@@ -35,7 +37,7 @@ class FlutterCleanArchGenerator:
     
     def __init__(self, root):
         self.root = root
-        self.root.title("Flutter Clean Architecture Generator v2.0")
+        self.root.title(f"Flutter Clean Architecture Generator v{__version__}")
         self.root.geometry("1200x800")
         self.root.minsize(1000, 700)
         

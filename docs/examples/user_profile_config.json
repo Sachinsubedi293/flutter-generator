@@ -1,0 +1,22 @@
+{
+  "feature_name": "user_profile",
+  "base_path": "C:/Projects/MyFlutterApp",
+  "use_freezed": true,
+  "use_dartz": true,
+  "use_riverpod": true,
+  "use_retrofit": false,
+  "use_hive": true,
+  "generate_tests": false,
+  "fields": [
+    ["String", "id", false],
+    ["String", "email", false],
+    ["String", "name", false],
+    ["String", "bio", true],
+    ["String", "avatarUrl", true],
+    ["DateTime", "createdAt", false],
+    ["DateTime", "lastLogin", true],
+    ["bool", "isVerified", false],
+    ["int", "followerCount", false],
+    ["List<String>", "interests", false]
+  ]
+}
