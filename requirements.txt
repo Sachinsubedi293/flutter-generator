@@ -1,0 +1,10 @@
+# Requirements for Flutter Clean Architecture Generator
+
+# YAML parsing for reading pubspec.yaml
+PyYAML>=6.0
+
+# Note: tkinter is usually included with Python
+# If not available, install it using your system package manager:
+# - Windows: Included with Python installer
+# - macOS: Included with Python
+# - Linux: sudo apt-get install python3-tk
