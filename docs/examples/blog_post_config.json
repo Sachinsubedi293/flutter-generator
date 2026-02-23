@@ -1,0 +1,28 @@
+{
+  "feature_name": "blog_post",
+  "base_path": "C:/Projects/BlogApp",
+  "use_freezed": true,
+  "use_dartz": true,
+  "use_riverpod": true,
+  "use_retrofit": false,
+  "use_hive": true,
+  "generate_tests": true,
+  "fields": [
+    ["String", "id", false],
+    ["String", "title", false],
+    ["String", "content", false],
+    ["String", "excerpt", true],
+    ["String", "authorId", false],
+    ["String", "authorName", false],
+    ["String", "authorAvatar", true],
+    ["List<String>", "tags", false],
+    ["String", "coverImageUrl", true],
+    ["DateTime", "publishedAt", false],
+    ["DateTime", "updatedAt", true],
+    ["int", "viewCount", false],
+    ["int", "likeCount", false],
+    ["int", "commentCount", false],
+    ["bool", "isPublished", false],
+    ["bool", "isFeatured", false]
+  ]
+}

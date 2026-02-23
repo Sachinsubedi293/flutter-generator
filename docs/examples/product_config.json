@@ -1,0 +1,24 @@
+{
+  "feature_name": "product",
+  "base_path": "C:/Projects/EcommerceApp",
+  "use_freezed": true,
+  "use_dartz": true,
+  "use_riverpod": true,
+  "use_retrofit": true,
+  "use_hive": true,
+  "generate_tests": false,
+  "fields": [
+    ["String", "id", false],
+    ["String", "name", false],
+    ["String", "description", false],
+    ["double", "price", false],
+    ["double", "discountPrice", true],
+    ["int", "stock", false],
+    ["List<String>", "imageUrls", false],
+    ["String", "category", false],
+    ["String", "brand", true],
+    ["bool", "isAvailable", false],
+    ["DateTime", "createdAt", false],
+    ["int", "viewCount", false]
+  ]
+}

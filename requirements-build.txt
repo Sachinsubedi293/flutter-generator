@@ -1,0 +1,5 @@
+# Build-only dependencies (not needed at runtime)
+# Used by build.bat, build.sh, and the GitHub Actions release workflow
+
+-r requirements.txt
+pyinstaller>=6.0

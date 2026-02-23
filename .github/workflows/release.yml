@@ -1,0 +1,114 @@
+name: Release
+
+# ─────────────────────────────────────────────────────────────────
+# Trigger: push a tag like v3.0.0 or v3.1.2
+#
+#   git tag v3.0.0
+#   git push origin v3.0.0
+#
+# The workflow will:
+#   1. Build FlutterCleanArchGenerator.exe on Windows
+#   2. Create a GitHub Release for the tag
+#   3. Upload the .exe as a release asset
+# ─────────────────────────────────────────────────────────────────
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: write # needed to create releases and upload assets
+
+jobs:
+  build-windows:
+    name: Build Windows EXE
+    runs-on: windows-latest
+
+    steps:
+      # ── 1. Checkout ──────────────────────────────────────────────
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # ── 2. Python setup ──────────────────────────────────────────
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      # ── 3. Install dependencies ───────────────────────────────────
+      - name: Install dependencies
+        run: |
+          pip install --upgrade pip
+          pip install -r requirements-build.txt
+
+      # ── 4. Build the executable ───────────────────────────────────
+      - name: Build EXE with PyInstaller
+        run: pyinstaller flutter_clean_arch_generator.spec --noconfirm
+
+      # ── 5. Smoke-test: confirm the file exists ────────────────────
+      - name: Verify artifact
+        run: |
+          if (!(Test-Path "dist\FlutterCleanArchGenerator.exe")) {
+            Write-Error "EXE not found after build!"
+            exit 1
+          }
+          Write-Host "EXE size: $((Get-Item 'dist\FlutterCleanArchGenerator.exe').Length / 1MB) MB"
+        shell: pwsh
+
+      # ── 6. Extract version from tag ───────────────────────────────
+      - name: Get version from tag
+        id: version
+        run: |
+          $tag = "${{ github.ref_name }}"
+          echo "tag=$tag" >> $env:GITHUB_OUTPUT
+        shell: pwsh
+
+      # ── 7. Rename artifact to include version ─────────────────────
+      - name: Rename artifact
+        run: |
+          $tag = "${{ steps.version.outputs.tag }}"
+          $src = "dist\FlutterCleanArchGenerator.exe"
+          $dst = "dist\FlutterCleanArchGenerator-$tag-windows.exe"
+          Move-Item $src $dst
+          echo "artifact=$dst" >> $env:GITHUB_OUTPUT
+        id: artifact
+        shell: pwsh
+
+      # ── 8. Create GitHub Release and upload asset ─────────────────
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: "Flutter Clean Arch Generator ${{ steps.version.outputs.tag }}"
+          body: |
+            ## Flutter Clean Architecture Generator ${{ steps.version.outputs.tag }}
+
+            ### Download
+            | Platform | File |
+            |----------|------|
+            | Windows  | `FlutterCleanArchGenerator-${{ steps.version.outputs.tag }}-windows.exe` |
+
+            ### Quick Start
+            1. Download the `.exe` below
+            2. Double-click to run — **no Python or pip required**
+            3. Select your Flutter project folder and start generating!
+
+            ### What's included
+            - Full Clean Architecture module generation (entity, model, repository, use-case, providers)
+            - Sub-class / nested type management
+            - JSON & Dart schema parsing
+            - Unit test generation (Mocktail)
+            - Dio, Pagination, Common models/widgets optional core files
+            - Freezed, Dartz, Riverpod, Retrofit, Hive support
+            - Live preview of all generated files
+
+            ---
+            See [CHANGELOG](https://github.com/${{ github.repository }}/blob/main/docs/CHANGELOG.md) for full details.
+          draft: false
+          prerelease: ${{ contains(github.ref_name, '-') }} # e.g. v3.0.0-beta → prerelease
+          files: |
+            ${{ steps.artifact.outputs.artifact }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
