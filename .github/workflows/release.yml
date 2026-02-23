@@ -67,13 +67,12 @@ jobs:
 
       # ── 7. Rename artifact to include version ─────────────────────
       - name: Rename artifact
+        id: artifact
         run: |
           $tag = "${{ steps.version.outputs.tag }}"
-          $src = "dist\FlutterCleanArchGenerator.exe"
-          $dst = "dist\FlutterCleanArchGenerator-$tag-windows.exe"
-          Move-Item $src $dst
-          echo "artifact=$dst" >> $env:GITHUB_OUTPUT
-        id: artifact
+          $dst = "dist/FlutterCleanArchGenerator-${tag}-windows.exe"
+          Move-Item "dist/FlutterCleanArchGenerator.exe" $dst
+          echo "path=$dst" >> $env:GITHUB_OUTPUT
         shell: pwsh
 
       # ── 8. Create GitHub Release and upload asset ─────────────────
@@ -81,7 +80,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_name }}
-          name: "Flutter Clean Arch Generator ${{ steps.version.outputs.tag }}"
+          name: "Flutter Clean Architecture Generator ${{ steps.version.outputs.tag }}"
           body: |
             ## Flutter Clean Architecture Generator ${{ steps.version.outputs.tag }}
 
@@ -91,8 +90,8 @@ jobs:
             | Windows  | `FlutterCleanArchGenerator-${{ steps.version.outputs.tag }}-windows.exe` |
 
             ### Quick Start
-            1. Download the `.exe` below
-            2. Double-click to run — **no Python or pip required**
+            1. Download the `.exe` below — **no Python or pip required**
+            2. Double-click to run
             3. Select your Flutter project folder and start generating!
 
             ### What's included
@@ -107,8 +106,7 @@ jobs:
             ---
             See [CHANGELOG](https://github.com/${{ github.repository }}/blob/main/docs/CHANGELOG.md) for full details.
           draft: false
-          prerelease: ${{ contains(github.ref_name, '-') }} # e.g. v1.0.0-beta → prerelease
-          files: |
-            ${{ steps.artifact.outputs.artifact }}
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          files: ${{ steps.artifact.outputs.path }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
